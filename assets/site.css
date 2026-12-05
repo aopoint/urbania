@@ -142,7 +142,8 @@ section{padding:56px 0}
 .d5 svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--primary);stroke-width:1.7;stroke-linejoin:round}
 .d5 b{display:block;margin-bottom:2px}
 .d5 p{color:var(--text-2);font-size:15px}
-.contact .num{font-weight:500;opacity:.8}
+.contact .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.contact .two .btn{padding:0 12px}
 .contact .note{font-size:14px;color:var(--text-3);margin-top:2px}
 
 /* Footer */
