@@ -2,7 +2,7 @@
 // Booking is a tap: WhatsApp (message written in the visitor's language) or a phone call, both straight to the architect.
 
 // The architect's mobile, e.g. '01012345678'. Used for WhatsApp and calls.
-const PHONE = '';
+const PHONE = '01111486664';
 
 const AR = {
   nServices: 'الخدمات', nHow: 'كيف نعمل', nArch: 'المهندس', nPrice: 'الأسعار', nFaq: 'الأسئلة', navCta: 'احجزوا زيارة',
