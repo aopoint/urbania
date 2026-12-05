@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('urbania_lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
 <link rel="stylesheet" href="assets/tokens.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=1">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 <header class="hdr"><div class="wrap in">
@@ -46,39 +46,7 @@
     <div class="ctas" id="heroCta"><a class="btn primary l" href="#book" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/><path d="M9 10h6M9 13h4"/></svg><span data-t="ctaWa">Book a free visit on WhatsApp</span></a><a class="btn ghost l" href="#book" data-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2 4.3 1.7v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></svg><span data-t="ctaCall">Call the architect</span></a></div>
     <p class="fine"><b data-t="d5only">For homes in District 5 only.</b> <span data-t="fine">The visit is free. Nothing to sign until you've seen the drawing.</span></p>
   </div>
-  <figure class="sheet" aria-hidden="true">
-    <svg viewBox="0 0 560 400" class="drawing">
-      <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E4ECEE" stroke-width="1"/></pattern></defs>
-      <rect width="560" height="400" fill="url(#grid)"/>
-      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M30 340H530" stroke-width="2"/>
-        <!-- dimension: width -->
-        <path d="M60 58H480M60 52V64M480 52V64" stroke-width="1"/>
-        <!-- dimension: height -->
-        <path d="M512 90V340M506 90H518M506 340H518" stroke-width="1"/>
-        <!-- upper cabinets -->
-        <rect x="60" y="90" width="160" height="84" rx="2"/><path d="M140 90V174M128 160V168M152 160V168"/>
-        <!-- window = the Urbania mark -->
-        <rect x="250" y="84" width="120" height="120" rx="3"/>
-        <g transform="translate(254 88) scale(1.17)"><rect x="10" y="10" width="35" height="35" rx="3"/><path d="M71 10 H84 A2 2 0 0 1 86 12 V25 A20 20 0 0 1 66 45 H53 A2 2 0 0 1 51 43 V30 A20 20 0 0 1 71 10 Z"/><rect x="10" y="51" width="35" height="35" rx="3"/><rect x="51" y="51" width="35" height="35" rx="3"/></g>
-        <!-- counter + lower cabinets -->
-        <rect x="52" y="240" width="336" height="9" rx="1.5"/>
-        <rect x="60" y="249" width="320" height="91"/>
-        <path d="M140 249V340M220 249V340M300 249V340M96 262H104M176 262H184M256 262H264M336 262H344"/>
-        <!-- plant on the counter -->
-        <path d="M318 240l-4-20h28l-4 20z"/><path d="M328 220c-2-16 4-26 14-30M328 220c-6-12-16-16-24-14M328 220c0-14-6-22-12-26"/>
-        <!-- tall unit -->
-        <rect x="400" y="90" width="80" height="250" rx="2"/><path d="M400 200H480M468 140V170M468 214V246"/>
-        <!-- title block -->
-        <rect x="372" y="356" width="148" height="30" stroke-width="1"/><path d="M452 356V386" stroke-width="1"/>
-      </g>
-      <g fill="currentColor" font-family="Jost, sans-serif" font-size="11" letter-spacing="1.5">
-        <text x="270" y="52" text-anchor="middle">4.20</text>
-        <text x="526" y="219" transform="rotate(90 526 219)" text-anchor="middle">2.50</text>
-        <text x="380" y="375">KITCHEN</text><text x="460" y="375">A · 1:20</text>
-      </g>
-    </svg>
-  </figure>
+  <figure class="hero-img"><img src="assets/img/hero-garden.jpg" width="512" height="514" alt="" fetchpriority="high"></figure>
 </div></section>
 
 <section class="services" id="services"><div class="wrap">
@@ -150,7 +118,8 @@
 </div></section>
 
 <section class="pricing" id="pricing"><div class="wrap in">
-  <div class="head"><p class="eyebrow" data-t="pE">How pricing works</p><h2 data-t="pH">You know the price before any work starts.</h2></div>
+  <div class="head"><p class="eyebrow" data-t="pE">How pricing works</p><h2 data-t="pH">You know the price before any work starts.</h2>
+    <figure class="side-img"><img src="assets/img/drawing-room.jpg" width="690" height="1024" alt="" loading="lazy"></figure></div>
   <ul class="plist card">
     <li data-t="p1">The architect visit is free.</li>
     <li data-t="p2">Where we can, you get one fixed price for the job, written with the drawing.</li>
