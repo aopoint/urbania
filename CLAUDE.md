@@ -1,6 +1,6 @@
 # Urbania · CTO
 
-Urbania is an architect-led home studio for District 5 (New Cairo), a sister brand to Bianco (`../bianco-app`). The code map and setup are in `HANDOFF.md`.
+Urbania is an architect-led home studio for District 5 (New Cairo), a sister brand to Bianco (`../bianco-app`). The code map and setup are in `HANDOFF.md`. Bianco is not mentioned anywhere on the site (owner's call, 5 Dec 2026).
 
 ## Rules
 - Follow Bianco's patterns: plain HTML/CSS/JS, no build step. Read the matching Bianco code before adding something new.
