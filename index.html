@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('urbania_lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
 <link rel="stylesheet" href="assets/tokens.css?v=1">
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=18">
 </head>
 <body>
 <header class="hdr"><div class="wrap in">
@@ -121,10 +121,16 @@
   </div>
 </div></section>
 
-<section class="pricing" id="pricing"><div class="wrap in">
-  <div class="head"><p class="eyebrow" data-t="pE">How pricing works</p><h2 data-t="pH">You know the price before any work starts.</h2>
-
-    <figure class="sheet side-sheet" aria-hidden="true">
+<section class="pricing" id="pricing"><div class="wrap">
+  <div class="head"><p class="eyebrow" data-t="pE">How pricing works</p><h2 data-t="pH">You know the price before any work starts.</h2><p class="sub" data-t="pS">You get the price with the drawing, before anything is built.</p></div>
+  <div class="pgrid">
+    <ul class="facts">
+      <li class="card"><b data-t="pv1">Free</b><span data-t="p1">The architect visit.</span></li>
+      <li class="card"><b data-t="pv2">One price</b><span data-t="p2">Fixed for the job where we can, written with the drawing.</span></li>
+      <li class="card"><b data-t="pv3">Two payments</b><span data-t="p3">A deposit when you sign, the rest after the architect signs off.</span></li>
+      <li class="card"><b data-t="pv4">Per visit</b><span data-t="p4">Small fixes and garden care. No subscription.</span></li>
+    </ul>
+    <figure class="sheet psheet" aria-hidden="true">
       <svg viewBox="0 0 560 400" class="drawing">
         <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E4ECEE" stroke-width="1"/></pattern></defs>
         <rect width="560" height="400" fill="url(#grid)"/>
@@ -156,13 +162,8 @@
           <text x="380" y="375">KITCHEN</text><text x="460" y="375">A · 1:20</text>
         </g>
       </svg>
-    </figure></div>
-  <ul class="plist card">
-    <li data-t="p1">The architect visit is free.</li>
-    <li data-t="p2">Where we can, you get one fixed price for the job, written with the drawing.</li>
-    <li data-t="p3">You pay a deposit when you sign. You pay the rest after the architect signs off.</li>
-    <li data-t="p4">Small fixes and garden care are priced per visit. No subscription.</li>
-  </ul>
+    </figure>
+  </div>
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
@@ -197,6 +198,6 @@
 </div></footer>
 
 <div class="fab" id="bar" hidden><a class="fb call" href="#book" data-call data-tl="fabCall" aria-label="Call the architect"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h3l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2 4.3 1.7v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></svg></a><a class="fb wa" href="#book" data-wa target="_blank" rel="noopener" data-tl="fabWa" aria-label="Message the architect on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.4 18.4z"/><path d="M9 10h6M9 13h4"/></svg></a></div>
-<script type="module" src="assets/site.js?v=15"></script>
+<script type="module" src="assets/site.js?v=16"></script>
 </body>
 </html>
