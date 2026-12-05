@@ -11,10 +11,10 @@ const AR = {
   lead: 'تجديد وتشطيبات ونجارة وحدائق وحمامات سباحة لبيوت دستركت فايف. يزوركم مهندس معماري خبير، ويرسم العمل، ويراجعه قبل أن تدفعوا.',
   ctaWa: 'احجزوا زيارة مجانية عبر واتساب', ctaCall: 'اتصلوا بالمهندس', d5only: 'لبيوت دستركت فايف فقط.', fine: 'الزيارة مجانية، ولا توقيع قبل أن تروا الرسم.',
   sE: 'ما نقوم به', sH: 'التجديد أولًا، ومهندس واحد على كل عمل.',
-  s1: 'النجارة', s1d: 'مطابخ ودواليب وغرف ملابس مصمَّمة لمساحتكم. والإصلاحات الصغيرة أيضًا، مثل مفصّلة أو درج أو باب لا يُغلق جيدًا.',
+  s1: 'النجارة', s1d: 'مطابخ ودواليب وغرف ملابس وحوائط شاشات وقطع أثاث، مصمَّمة لمساحتكم. والإصلاحات الصغيرة أيضًا، مثل مفصّلة أو درج أو باب لا يُغلق جيدًا.',
   s2: 'التجديد والتشطيبات', s2d: 'تجديد كامل وتشطيبات، من حائط واحد حتى الشقة أو الفيلا كلها. يرسمه المهندس أولًا، وتنفّذه فرقه، ويراجعه قبل أن تدفعوا.',
   sMain: 'عملنا الأساسي', c1: 'دهانات', c2: 'جبس', c3: 'بلاط', c4: 'لمسات أخيرة', sBookRen: 'احجزوا زيارة للتجديد',
-  s3: 'تنسيق الحدائق', s3d: 'تصميم حديقة يناسب مساحتكم، ثم عناية منتظمة بها إن أردتم.',
+  s3: 'تنسيق الحدائق', s3d: 'تصميم حديقة يناسب مساحتكم، وبرجولات وممرات حول المبنى، ثم عناية منتظمة بها إن أردتم.',
   s4: 'حمامات السباحة والنوافير', s4d: 'حمام سباحة أو نافورة، بتصميم يناسب حديقتكم، وتنفّذه فرقه.',
   sBook: 'احجزوا زيارة لهذا',
   hwE: 'كيف نعمل', hwH: 'من الزيارة الأولى حتى المراجعة الأخيرة.',
@@ -26,7 +26,8 @@ const AR = {
   aE: 'تعرّفوا على المهندس', aImg: 'المهندس أسامة عبد الوهاب', aName: 'أسامة عبد الوهاب', aH: 'كل عمل يمرّ عليه.', aTitle: 'مهندس معماري · خبرة تزيد على 50 عامًا', aGrad: 'خريج جامعة القاهرة 1970',
   aBio: 'يصمّم كل أعمال أوربانيا بنفسه، ويتابع الفريق في الموقع. لا نسلّم أي عمل قبل أن يراجعه مقارنةً بالرسم.',
   aP1: 'يصمّم كل عمل', aP2: 'يزور الموقع أثناء العمل', aP3: 'يعتمد العمل قبل أن تدفعوا',
-  gE: 'قبل وبعد', gH: 'من أعمال فرقنا.', gEmpty: 'هنا ستظهر صور الأعمال المنتهية.', before: 'قبل', after: 'بعد',
+  gE: 'من أعمالنا', gH: 'من أعمال فرقنا.', gS: 'برجولات وتنسيق حدائق للممرات حول المباني.',
+  g1: 'ممر جانبي: برجولة وممشى حجري ونجيل', g2: 'برجولة خشبية فوق ممر مضاء', g3: 'سقف برجولة بجوار المبنى', g4: 'مظلة خشبية في تراس الحديقة',
   pE: 'كيف نسعّر', pH: 'تعرفون السعر قبل بدء أي عمل.',
   p1: 'زيارة المهندس مجانية.', p2: 'حيثما أمكن، تحصلون على سعر ثابت واحد للعمل، مكتوب مع الرسم.',
   p3: 'تدفعون عربونًا عند التوقيع، والباقي بعد أن يعتمد المهندس العمل.', p4: 'الإصلاحات الصغيرة والعناية بالحديقة بسعر لكل زيارة، بدون اشتراك.',
@@ -54,9 +55,6 @@ const SVC = {
 };
 const TITLE = { en: 'Urbania | Home studio, District 5', ar: 'أوربانيا | استوديو منزلي، دستركت فايف' };
 
-// Before/after photos: put the files in assets/gallery and add a line per job, newest first, e.g.
-// { before: 'kitchen-d9a-before.jpg', after: 'kitchen-d9a-after.jpg' },
-const GALLERY = [];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -82,16 +80,10 @@ function applyLang() {
   document.querySelectorAll('[data-tl]').forEach((el) => { el.setAttribute('aria-label', (lang === 'ar' ? AR : EN)[el.dataset.tl] ?? EN[el.dataset.tl]); });
   document.title = TITLE[lang];
   const b = $('lng'); b.classList.toggle('en', lang === 'ar'); b.firstElementChild.textContent = lang === 'ar' ? 'EN' : 'ع'; b.setAttribute('aria-label', lang === 'ar' ? 'English' : 'العربية');
-  renderGallery(); renderLinks();
+  renderLinks();
 }
 $('lng').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
 
-function renderGallery() {
-  if (!GALLERY.length) return;
-  const L = lang === 'ar' ? AR : EN;
-  $('pairs').innerHTML = GALLERY.map((p) => `<figure class="pair"><div class="ba"><span class="im"><img src="assets/gallery/${esc(p.before)}" alt="${esc(L.before)}" loading="lazy"><i>${esc(L.before)}</i></span><span class="im"><img src="assets/gallery/${esc(p.after)}" alt="${esc(L.after)}" loading="lazy"><i>${esc(L.after)}</i></span></div></figure>`).join('');
-  $('gnote').hidden = true;
-}
 
 // ---------- phone: floating WhatsApp + Call buttons, shown once the hero buttons scroll away, hidden at the booking section ----------
 (() => {

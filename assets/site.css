@@ -122,18 +122,11 @@ section{padding:56px 0}
 
 /* Gallery */
 .gallery{background:var(--surface);border-block:1px solid var(--line)}
-.pairs{display:grid;gap:16px}
-.pair{display:flex;flex-direction:column;gap:10px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:6px;border-radius:var(--radius-16);overflow:hidden}
-.ba .ph,.ba .im{position:relative;aspect-ratio:4/5;background:var(--surface-2)}
-.ba .ph{border:1.5px dashed var(--control-line);border-radius:12px}
-.ba img{width:100%;height:100%;object-fit:cover}
-.ba i{position:absolute;top:10px;inset-inline-start:10px;font:600 12px/1 var(--sans);font-style:normal;letter-spacing:var(--track-caps);text-transform:uppercase;background:rgba(255,255,255,.92);color:var(--text-1);padding:6px 9px;border-radius:var(--radius-full)}
-[dir=rtl] .ba i{font:600 13px/1 var(--ar);text-transform:none}
-.ba .ph{display:grid;place-items:center}
-.ba .ph i{position:static;background:transparent;color:var(--text-3)}
-.pair figcaption{font-size:15px;color:var(--text-2)}
-.gnote{margin-top:16px;font-size:14px;color:var(--text-3)}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shot{margin:0;display:flex;flex-direction:column;gap:8px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-16);background:var(--surface-2)}
+.shot figcaption{font-size:14px;line-height:1.45;color:var(--text-2)}
+[dir=rtl] .shot figcaption{font-size:15px;line-height:1.65}
 
 /* Pricing */
 .plist{padding:6px 20px}
@@ -192,7 +185,6 @@ section{padding:56px 0}
   .btn.wbtn{align-self:flex-end}
   .feat h3{font-size:40px}
   .cards3{grid-template-columns:repeat(3,1fr)}
-  .pairs{grid-template-columns:1fr 1fr}
   .fab{display:none!important}
 }
 @media (min-width:960px){
@@ -218,5 +210,5 @@ section{padding:56px 0}
   .pricing .in{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
   .book .in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
   .contact{padding:28px}
-  .pairs{grid-template-columns:repeat(3,1fr)}
+  .shots{grid-template-columns:repeat(4,1fr);gap:20px}
 }

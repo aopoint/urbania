@@ -12,4 +12,4 @@ Urbania is an architect-led home studio for District 5 (New Cairo), a sister bra
 - Voice: a neighbour talking, not an ad. Short sentences, plain words, no hype, no exclamation marks or emojis. Say what happens. Never give ETAs or claim things we don't have.
 - Arabic is MSA (formal). No letter-spacing, line-height +0.2, Latin digits. The header never mirrors; only the content flips. Wrap Latin codes in Arabic text in `<bdi>` or U+2066…U+2069.
 - Logo: outlined SVG only, never live text, never mirrored.
-- No admin page. Gallery photos are files in `assets/gallery`, listed in `GALLERY` in site.js.
+- No admin page. Gallery photos are files in `assets/gallery`, each a `<figure class="shot">` in index.html with an Arabic caption in `AR`.
