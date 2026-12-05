@@ -18,6 +18,6 @@ A static site: plain HTML/CSS/JS, no server code, no database. Same look and str
 `node dev.js`, then http://localhost:3000.
 
 ## Vercel
-- Project `urbania`, linked to `aopoint/urbania`. Production branch = `main` (a merge to `main` = live). Every other branch gets a Preview URL.
+- Project `urbania`, linked to `aopoint/urbania`. Production branch = `main` (a push to `main` = live; changes go straight there). Every other branch gets a Preview URL.
 - Domain `geturbania.com` (bought on Vercel), `www` redirects to it. Canonical, og:url and the sitemap use `https://geturbania.com/`.
 - The Neon database `urbania-db` made during setup isn't used. It's on the free plan; delete it in Storage whenever.
