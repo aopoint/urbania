@@ -1,0 +1,11 @@
+# Not served on geturbania.com (Git deploys).
+.secrets.json
+.pglite
+.claude
+scripts
+dev.js
+HANDOFF.md
+CLAUDE.md
+README.md
+.gitignore
+.vercelignore

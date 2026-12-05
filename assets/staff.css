@@ -1,0 +1,95 @@
+/* Urbania team page (/staff). Same tokens as the landing; Bianco's staff app layout, kept small. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-1);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+.lockup{height:18px;width:auto;display:block}
+.logo{display:inline-flex;line-height:0;color:var(--text-1);direction:ltr}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .row{display:flex;align-items:center;gap:10px;height:56px}
+.top .team{font:500 15px/1 var(--display);color:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
+.env{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;background:var(--warn-soft);color:var(--warn)}
+.sp{flex:1}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;font-weight:600;color:var(--text-2)}
+.tabs a.on{background:var(--primary);color:#fff}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--control-line);background:#fff;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:disabled{background:var(--disabled);border-color:var(--disabled);color:var(--on-disabled)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.btn.danger{color:var(--bad)}
+.btn.block{width:100%}
+.lnk{background:none;border:0;padding:0;color:var(--text-3);text-decoration:underline;cursor:pointer;font-size:14px}
+.btn:focus-visible,.lnk:focus-visible,.tabs a:focus-visible,.chip:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Login */
+.login{max-width:360px;margin:14vh auto 0;padding:0 20px;display:flex;flex-direction:column;gap:24px;align-items:center}
+.login .lockup{height:26px}
+.login form{width:100%}
+
+/* Cards and fields */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-16);padding:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin-bottom:14px}
+label.f small{font-weight:400;color:var(--text-3)}
+input[type=text],input[type=password],input:not([type]),select,textarea{width:100%;border:1px solid var(--control-line);border-radius:var(--radius-12);background:#fff;padding:10px 12px;font-size:16px;font-weight:400;outline:none}
+input[type=password]{height:52px;font-size:20px;letter-spacing:.3em;text-align:center}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--selected)}
+[dir=rtl],.ar{font-family:var(--ar);line-height:1.75}
+.err{color:var(--bad);font-size:14px;margin:8px 0}
+.err:empty{display:none}
+.muted{color:var(--text-3)}
+h2.sec{font:500 22px/1.2 var(--display);margin:22px 0 12px}
+
+/* Bookings */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--control-line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:600;font-size:14px;cursor:pointer;color:var(--text-2)}
+.chip.on{border-color:var(--primary);background:var(--selected);color:var(--primary)}
+.chip i{font-style:normal;color:var(--text-3);font-weight:500;margin-inline-start:4px}
+.list{display:grid;gap:10px;padding:8px 0 40px}
+.bk{display:grid;gap:10px}
+.bk .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--text-3)}
+.bk .code{font:600 14px/1 var(--sans);color:var(--text-1)}
+.bk .name{font:600 18px/1.3 var(--sans)}
+.bk .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--text-2)}
+.bk .meta b{font-weight:600;color:var(--text-1)}
+.pill{display:inline-block;padding:4px 9px;border-radius:999px;font:600 12px/1.2 var(--sans);background:var(--surface-2);color:var(--text-2)}
+.pill.new{background:var(--warn-soft);color:var(--warn)}
+.pill.visit_set,.pill.quoted,.pill.building{background:var(--tile);color:var(--primary)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.pill.cancelled{background:var(--bad-soft);color:var(--bad)}
+.pill.check{background:var(--warn-soft);color:var(--warn)}
+.bk .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bk .thumb{width:72px;height:72px;border-radius:12px;object-fit:cover;border:1px solid var(--line);display:block}
+.bk .row2{display:flex;gap:12px;align-items:flex-start}
+.bk .row2 .grow{flex:1;min-width:0;display:grid;gap:6px}
+.bk select{max-width:220px}
+.saved{font-size:13px;color:var(--ok)}
+.empty{padding:40px 0;text-align:center;color:var(--text-3)}
+
+/* Gallery */
+.gform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:4/5;border:1.5px dashed var(--control-line);border-radius:12px;background:var(--surface-2);cursor:pointer;color:var(--text-3);font-weight:600;font-size:14px;overflow:hidden;position:relative}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.gi{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.gi .imgs{display:grid;grid-template-columns:64px 64px;gap:4px}
+.gi .imgs img{width:64px;height:80px;object-fit:cover;border-radius:8px;display:block}
+.gi .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gi.off{opacity:.55}
+
+/* Architect */
+.aphoto{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.aphoto .pic{width:96px;height:120px;border-radius:12px;background:var(--tile);overflow:hidden;flex:none}
+.aphoto .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pair2{display:grid;gap:0 12px}
+@media (min-width:640px){.pair2{grid-template-columns:1fr 1fr}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text-1);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;z-index:50}
