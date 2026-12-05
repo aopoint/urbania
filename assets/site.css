@@ -127,6 +127,8 @@ section{padding:56px 0}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius-16);background:var(--surface-2)}
 .shot figcaption{font-size:14px;line-height:1.45;color:var(--text-2)}
 [dir=rtl] .shot figcaption{font-size:15px;line-height:1.65}
+.shot.big{grid-column:span 2}
+.shot.big img{aspect-ratio:4/3}
 
 /* Pricing */
 .plist{padding:6px 20px}
@@ -211,4 +213,6 @@ section{padding:56px 0}
   .book .in{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
   .contact{padding:28px}
   .shots{grid-template-columns:repeat(4,1fr);gap:20px}
+  .shot.big{grid-row:span 2}
+  .shot.big img{flex:1 1 0;min-height:0;aspect-ratio:auto}
 }
