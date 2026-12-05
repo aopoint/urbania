@@ -70,7 +70,7 @@ section{padding:56px 0}
 .hero{padding:0}
 
 /* Services */
-.cards3{display:grid;gap:12px}
+.cards4{display:grid;gap:12px}
 .svc{padding:22px;display:flex;flex-direction:column;gap:10px}
 .svc p{color:var(--text-2)}
 .svc .tlink{margin-top:auto;padding-top:6px;align-self:flex-start}
@@ -186,7 +186,7 @@ input[dir=ltr]{text-align:left}
   .lockup{height:22px}
   .navcta{display:inline-flex}
   .ctas .btn{width:auto}
-  .cards3{grid-template-columns:repeat(3,1fr)}
+  .cards4{grid-template-columns:repeat(2,1fr)}
   .pairs{grid-template-columns:1fr 1fr}
   .opts{grid-template-columns:repeat(3,1fr)}
   .done .acts .btn{width:auto}

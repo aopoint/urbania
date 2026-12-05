@@ -1,0 +1,15 @@
+http://localhost:3123
+[booking, no BOOKING_EMAIL set] {
+  _subject: '[Test] Urbania booking U3601: Pools & fountains, Sunday 6 December',
+  _template: 'table',
+  _captcha: 'false',
+  Code: 'U3601',
+  Name: 'Sara',
+  Mobile: '01112345678',
+  WhatsApp: 'https://wa.me/201112345678',
+  Unit: 'D9A-31',
+  Service: 'Pools & fountains',
+  'Preferred day': 'Sunday 6 December',
+  Language: 'English',
+  Note: 'Sent from a test preview, not the live site.'
+}

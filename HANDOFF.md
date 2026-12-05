@@ -1,7 +1,7 @@
 # Urbania v1: handoff
 
 ## What this is
-Urbania is an architect-led home studio for District 5, New Cairo. A senior architect designs and supervises every job and his crews build it. Services: carpentry, finishing & decor, landscaping. One offer: a free architect visit. Flow: free visit → drawing → signed spec + deposit → crew builds (before/after photos) → architect signs off → customer pays the rest.
+Urbania is an architect-led home studio for District 5, New Cairo. A senior architect designs and supervises every job and his crews build it. Services: carpentry, renovation & finishing, landscaping, pools & fountains. One offer: a free architect visit. Flow: free visit → drawing → signed spec + deposit → crew builds (before/after photos) → architect signs off → customer pays the rest.
 
 ## What's built
 Plain HTML/CSS/JS and one Vercel Node function. Same structure as Bianco (`../bianco-app`), without a database.

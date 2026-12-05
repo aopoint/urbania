@@ -47,8 +47,8 @@ const cairoDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone
 const longDay = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso + 'T12:00:00Z'));
 
 // ---------- the business ----------
-export const SERVICES = ['carpentry', 'finishing', 'landscaping'];
-const SERVICE_NAMES = { carpentry: 'Carpentry', finishing: 'Finishing & decor', landscaping: 'Landscaping' };
+export const SERVICES = ['carpentry', 'finishing', 'landscaping', 'pools'];
+const SERVICE_NAMES = { carpentry: 'Carpentry', finishing: 'Renovation & finishing', landscaping: 'Landscaping', pools: 'Pools & fountains' };
 
 // Visit days: tomorrow and the 13 days after it, never a Friday (Cairo dates).
 export function visitDays(now = new Date()) {
