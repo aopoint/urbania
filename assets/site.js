@@ -82,7 +82,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const EN = {}; document.querySelectorAll('[data-t]').forEach((el) => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.textContent; });
 let lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-let cfg = { whatsapp: null, days: [], architect: {}, gallery: [] };
+let cfg = { whatsapp: null, days: [], gallery: [] };
 let day = null, photo = null;
 const loc = () => (lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'); // Latin digits in Arabic too
 const dayDate = (iso) => new Date(iso + 'T12:00:00Z');
@@ -96,7 +96,7 @@ function applyLang() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = (lang === 'ar' ? AR : EN)[el.dataset.t] ?? EN[el.dataset.t]; });
   document.title = T[lang].title;
   const b = $('lng'); b.classList.toggle('en', lang === 'ar'); b.firstElementChild.textContent = lang === 'ar' ? 'EN' : 'ع'; b.setAttribute('aria-label', lang === 'ar' ? 'English' : 'العربية');
-  renderArch(); renderGallery(); renderDays(); renderWa(); unitPreview(true);
+  renderGallery(); renderDays(); renderWa(); unitPreview(true);
   if (done) renderDone(done);
 }
 $('lng').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
@@ -105,20 +105,11 @@ $('lng').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; applyLang(); };
 function renderWa() {
   document.querySelectorAll('[data-wa]').forEach((a) => { a.hidden = !cfg.whatsapp; if (cfg.whatsapp) a.href = waLink(T[lang].waHello); });
 }
-function renderArch() {
-  // A name may show in either language; a title or bio that's missing in this language shows the default text, never the other language.
-  const a = cfg.architect || {}, name = a[`name_${lang}`] || a.name_en || a.name_ar || null, title = a[`title_${lang}`] || null, bio = a[`bio_${lang}`] || null;
-  $('archName').textContent = name || (lang === 'ar' ? AR.aH : EN.aH);
-  $('archTitle').textContent = title || (lang === 'ar' ? AR.aTitle : EN.aTitle);
-  $('archBio').textContent = bio || (lang === 'ar' ? AR.aBio : EN.aBio);
-  if (a.photo_url && !$('archPhoto').querySelector('img')) $('archPhoto').innerHTML = `<img src="${esc(a.photo_url)}" alt="${esc(name || '')}" loading="lazy">`;
-}
 function renderGallery() {
   const g = cfg.gallery || [];
   if (!g.length) return;
   const L = lang === 'ar' ? AR : EN;
-  $('pairs').innerHTML = g.map((p) => { const cap = (lang === 'ar' ? p.caption_ar : p.caption_en) || p.caption_en || p.caption_ar || '';
-    return `<figure class="pair"><div class="ba"><span class="im"><img src="${esc(p.before_url)}" alt="" loading="lazy"><i>${esc(L.before)}</i></span><span class="im"><img src="${esc(p.after_url)}" alt="" loading="lazy"><i>${esc(L.after)}</i></span></div>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`; }).join('');
+  $('pairs').innerHTML = g.map((p) => `<figure class="pair"><div class="ba"><span class="im"><img src="${esc(p.before_url)}" alt="${esc(L.before)}" loading="lazy"><i>${esc(L.before)}</i></span><span class="im"><img src="${esc(p.after_url)}" alt="${esc(L.after)}" loading="lazy"><i>${esc(L.after)}</i></span></div></figure>`).join('');
   $('gnote').hidden = true;
 }
 function renderDays() {
@@ -213,4 +204,5 @@ function renderDone(b) {
 
 // ---------- start ----------
 applyLang();
-fetch(API + 'config').then((r) => r.json()).then((c) => { cfg = { ...cfg, ...c }; renderWa(); renderArch(); renderGallery(); renderDays(); }).catch(() => {});
+fetch(API + 'config').then((r) => r.json()).then((c) => { cfg = { ...cfg, ...c }; renderWa(); renderDays(); }).catch(() => {});
+fetch(API + 'gallery').then((r) => r.json()).then((g) => { if (Array.isArray(g)) { cfg.gallery = g; renderGallery(); } }).catch(() => {});

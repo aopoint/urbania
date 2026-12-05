@@ -23,13 +23,9 @@ const SCHEMA = [
      id SERIAL PRIMARY KEY, code TEXT UNIQUE NOT NULL,
      name TEXT NOT NULL, phone TEXT NOT NULL, unit_number TEXT, unit_known BOOLEAN DEFAULT false,
      service TEXT NOT NULL, preferred_day DATE, photo_url TEXT, lang TEXT DEFAULT 'en',
-     status TEXT DEFAULT 'new', staff_note TEXT, ip_hash TEXT,
+     status TEXT DEFAULT 'new', ip_hash TEXT,
      created_at TIMESTAMPTZ DEFAULT now(), updated_at TIMESTAMPTZ DEFAULT now())`,
-  `CREATE INDEX IF NOT EXISTS bookings_created ON bookings(created_at DESC)`,
-  `CREATE TABLE IF NOT EXISTS gallery (
-     id SERIAL PRIMARY KEY, service TEXT, caption_en TEXT, caption_ar TEXT,
-     before_url TEXT NOT NULL, after_url TEXT NOT NULL, sort INT DEFAULT 0, visible BOOLEAN DEFAULT true,
-     created_at TIMESTAMPTZ DEFAULT now())`,
+  `CREATE INDEX IF NOT EXISTS bookings_day ON bookings(preferred_day)`,
   `CREATE TABLE IF NOT EXISTS events (
      id SERIAL PRIMARY KEY, booking_id INT, kind TEXT, value TEXT, by_role TEXT, at TIMESTAMPTZ DEFAULT now())`,
   `CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, fails INT DEFAULT 0, last TIMESTAMPTZ, locked_until TIMESTAMPTZ)`,
