@@ -1,6 +1,4 @@
 node_modules
-.pglite
-.pglite-*
 .secrets.json
 .vercel
 .env*

@@ -1,4 +1,5 @@
 // Local dev server: static files + /api/* through the same handler Vercel runs. Not deployed. Same as Bianco's dev.js.
+// Without BOOKING_EMAIL, bookings are printed here instead of emailed.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +15,6 @@ http.createServer(async (req, res) => {
     req.query = { ...Object.fromEntries(u.searchParams), path: u.pathname.slice(5) };
     return handler(req, res);
   }
-  if (u.pathname === '/staff') u.pathname = '/staff.html'; // same rewrite as vercel.json
   if (u.pathname === '/book') { res.statusCode = 302; res.setHeader('Location', '/#book'); return res.end(); }
   let p = path.join(ROOT, decodeURIComponent(u.pathname));
   if (u.pathname.endsWith('/')) p = path.join(p, 'index.html');

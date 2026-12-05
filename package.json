@@ -4,12 +4,5 @@
   "type": "module",
   "engines": {
     "node": "22.x"
-  },
-  "dependencies": {
-    "@neondatabase/serverless": "^1.0.0",
-    "@vercel/blob": "^1.0.0"
-  },
-  "devDependencies": {
-    "@electric-sql/pglite": "^0.3.0"
   }
 }

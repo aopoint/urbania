@@ -158,12 +158,6 @@ input[dir=ltr]{text-align:left}
 .day span{font-size:13px;color:var(--text-3)}
 .day[aria-checked=true]{border:2px solid var(--primary);background:var(--selected)}
 .day[aria-checked=true] span{color:var(--primary)}
-.photo-in input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-.fld .pbtn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;align-self:flex-start;border:1.5px dashed var(--control-line);border-radius:var(--radius-12);background:#fff;cursor:pointer;font-weight:500;color:var(--text-2)}
-.pbtn:focus-within{outline:2px solid var(--primary);outline-offset:2px}
-.pbtn svg{width:22px;height:22px;fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linejoin:round}
-.pprev{display:flex;align-items:center;gap:14px;margin-top:10px}
-.pprev img{width:88px;height:88px;object-fit:cover;border-radius:var(--radius-12);border:1px solid var(--line)}
 .hp{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0}
 .err{color:var(--bad);font-size:15px;min-height:0;margin:-6px 0 14px}
 .err:empty{display:none}

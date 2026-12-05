@@ -7,38 +7,20 @@
     {
       "source": "/api/:path*",
       "destination": "/api/main?path=:path*"
-    },
-    {
-      "source": "/staff",
-      "destination": "/staff.html"
     }
   ],
   "headers": [
     {
-      "source": "/api/((?!gallery).*)",
+      "source": "/api/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "no-store"
         }
       ]
-    },
-    {
-      "source": "/staff(.html)?",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
     }
   ],
   "redirects": [
-    {
-      "source": "/staff.html",
-      "destination": "/staff",
-      "permanent": true
-    },
     {
       "source": "/book",
       "destination": "/#book",

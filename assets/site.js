@@ -1,5 +1,5 @@
 // geturbania.com landing + booking. The HTML holds the English copy; Arabic (MSA) swaps in by data-t key (Bianco's landing pattern).
-// Config (WhatsApp number, visit days, architect, gallery) comes from GET /api/config.
+// Config (WhatsApp number, visit days) comes from GET /api/config. Gallery photos are files in assets/gallery, listed in GALLERY below.
 const API = '/api/';
 const AR = {
   nServices: 'الخدمات', nHow: 'كيف نعمل', nArch: 'المهندس', nPrice: 'الأسعار', nFaq: 'الأسئلة', navCta: 'احجزوا زيارة',
@@ -35,55 +35,59 @@ const AR = {
   bE: 'احجزوا زيارة', bH: 'احجزوا زيارة مجانية من المهندس.', bS: 'أخبرونا بالقليل، وسنردّ عليكم عبر واتساب لنتفق على موعد.',
   fName: 'الاسم', fPhone: 'رقم الموبايل', fPhoneH: 'سنراسلكم على واتساب.', fUnit: 'كود الوحدة', fUnitH: 'مثل \u2066D9A-31\u2069. للفيلات: مثل \u206680C\u2069.',
   fService: 'ما الذي تحتاجونه؟', fDay: 'اليوم المفضّل', fDayH: 'نتفق معكم على الساعة.',
-  fPhoto: 'صورة للمكان', fPhotoOpt: 'اختياري', fPhotoBtn: 'أضيفوا صورة', fPhotoRemove: 'حذف', send: 'أرسلوا الحجز',
+  send: 'أرسلوا الحجز',
   fWa: 'راسلونا على واتساب', fTag: 'استوديو منزلي بقيادة مهندس معماري · دستركت فايف، القاهرة الجديدة',
   copy: '© 2026 أوربانيا', fSister: 'علامة شقيقة لبيانكو',
 };
 // Strings built in code
 const T = {
   en: {
-    title: 'Urbania | Home studio, District 5', sending: 'Sending…', change: 'Change',
+    title: 'Urbania | Home studio, District 5', sending: 'Sending…',
     unitAs: (u) => `We'll save it as ${u}.`, unitCheck: (u) => `We'll save it as ${u}. We'll check it with you.`,
     dH: (c) => `Booked. Your code is <bdi>${c}</bdi>.`,
-    dS: 'WhatsApp should open with your details. Send the message and we\'ll reply there.',
-    dSnoWa: 'We have your details. We\'ll message you on WhatsApp to agree a time.',
+    dS: 'WhatsApp should open with your details. Send the message, add a photo of the space if you have one, and we\'ll reply there.',
+    dSnoWa: 'We have your details. We\'ll message you on WhatsApp to agree a time. You can send us a photo of the space there.',
     dWa: 'Open WhatsApp', dAgain: 'Book another visit',
     svc: { carpentry: 'Carpentry', finishing: 'Finishing & decor', landscaping: 'Landscaping' },
     waHello: 'Hello Urbania',
-    wa: (b) => [`Hello Urbania. I booked a free architect visit.`, '', `Code: ${b.code}`, `Name: ${b.name}`, `Unit: ${b.unit}`, `Service: ${b.service}`, `Preferred day: ${b.day}`].concat(b.photo ? ['', 'I added a photo with the booking.'] : []).join('\n'),
+    wa: (b) => [`Hello Urbania. I booked a free architect visit.`, '', `Code: ${b.code}`, `Name: ${b.name}`, `Unit: ${b.unit}`, `Service: ${b.service}`, `Preferred day: ${b.day}`].join('\n'),
     needName: 'Please add your name', needPhone: 'Please add a mobile number, like 010 1234 5678', needUnit: 'Please add your unit code, like D9A-31',
-    needSvc: 'Please pick what you need', needDay: 'Please pick a day', photoBad: 'That photo didn\'t work. Try another one, or send the booking without it.',
+    needSvc: 'Please pick what you need', needDay: 'Please pick a day',
     netErr: 'We couldn\'t send it. Check your connection and try again.',
   },
   ar: {
-    title: 'أوربانيا | استوديو منزلي، دستركت فايف', sending: 'جارٍ الإرسال…', change: 'تغيير',
+    title: 'أوربانيا | استوديو منزلي، دستركت فايف', sending: 'جارٍ الإرسال…',
     unitAs: (u) => `سنحفظها هكذا: \u2066${u}\u2069`, unitCheck: (u) => `سنحفظها هكذا: \u2066${u}\u2069، وسنتأكد منها معكم.`,
     dH: (c) => `تم الحجز. كود الحجز <bdi>${c}</bdi>.`,
-    dS: 'سيفتح واتساب ببياناتكم. أرسلوا الرسالة وسنردّ عليكم هناك.',
-    dSnoWa: 'وصلتنا بياناتكم، وسنراسلكم على واتساب لنتفق على موعد.',
+    dS: 'سيفتح واتساب ببياناتكم. أرسلوا الرسالة، وأضيفوا صورة للمكان إن وُجدت، وسنردّ عليكم هناك.',
+    dSnoWa: 'وصلتنا بياناتكم، وسنراسلكم على واتساب لنتفق على موعد. يمكنكم إرسال صورة للمكان هناك.',
     dWa: 'افتحوا واتساب', dAgain: 'احجزوا زيارة أخرى',
     svc: { carpentry: 'النجارة', finishing: 'التشطيبات والديكور', landscaping: 'تنسيق الحدائق' },
     waHello: 'مرحبًا أوربانيا',
-    wa: (b) => ['مرحبًا أوربانيا. حجزت زيارة مجانية من المهندس.', '', `كود الحجز: ${b.code}`, `الاسم: ${b.name}`, `الوحدة: ${b.unit}`, `الخدمة: ${b.service}`, `اليوم المفضّل: ${b.day}`].concat(b.photo ? ['', 'أضفت صورة مع الحجز.'] : []).join('\n'),
+    wa: (b) => ['مرحبًا أوربانيا. حجزت زيارة مجانية من المهندس.', '', `كود الحجز: ${b.code}`, `الاسم: ${b.name}`, `الوحدة: ${b.unit}`, `الخدمة: ${b.service}`, `اليوم المفضّل: ${b.day}`].join('\n'),
     needName: 'من فضلكم اكتبوا الاسم', needPhone: 'من فضلكم اكتبوا رقم موبايل، مثل \u2066010 1234 5678\u2069', needUnit: 'من فضلكم اكتبوا كود الوحدة، مثل \u2066D9A-31\u2069',
-    needSvc: 'من فضلكم اختاروا ما تحتاجونه', needDay: 'من فضلكم اختاروا يومًا', photoBad: 'لم تنجح هذه الصورة. جرّبوا صورة أخرى، أو أرسلوا الحجز بدونها.',
+    needSvc: 'من فضلكم اختاروا ما تحتاجونه', needDay: 'من فضلكم اختاروا يومًا',
     netErr: 'لم نتمكن من الإرسال. تأكدوا من الاتصال وحاولوا مرة أخرى.',
   },
 };
 // Server messages → the visitor's language
 const ERR = {
   'Please add your name': 'needName', 'Please add a mobile number, like 010 1234 5678': 'needPhone', 'Please add your unit code, like D9A-31': 'needUnit',
-  'Please pick what you need': 'needSvc', 'Please pick a day': 'needDay', 'Photo is too large': 'photoBad', 'Send a JPEG, PNG or WebP image': 'photoBad',
-  'Photo storage is not set up yet': 'photoBad',
+  'Please pick what you need': 'needSvc', 'Please pick a day': 'needDay',
 };
-const ERR_AR = { 'Too many bookings from this phone. Please message us on WhatsApp.': 'حجوزات كثيرة من هذا الهاتف. راسلونا على واتساب من فضلكم.', 'Something went wrong. Please try again.': 'حدث خطأ. حاولوا مرة أخرى من فضلكم.' };
+const ERR_AR = { 'Too many bookings from this phone. Please message us on WhatsApp.': 'حجوزات كثيرة من هذا الهاتف. راسلونا على واتساب من فضلكم.', 'Something went wrong. Please try again.': 'حدث خطأ. حاولوا مرة أخرى من فضلكم.',
+  'We couldn\'t send your booking. Please try again in a minute.': 'لم نتمكن من إرسال الحجز. حاولوا مرة أخرى بعد دقيقة من فضلكم.' };
+
+// Before/after photos: put the files in assets/gallery and add a line per job, newest first, e.g.
+// { before: 'kitchen-d9a-before.jpg', after: 'kitchen-d9a-after.jpg' },
+const GALLERY = [];
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const EN = {}; document.querySelectorAll('[data-t]').forEach((el) => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.textContent; });
 let lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-let cfg = { whatsapp: null, days: [], gallery: [] };
-let day = null, photo = null;
+let cfg = { whatsapp: null, days: [] };
+let day = null;
 const loc = () => (lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB'); // Latin digits in Arabic too
 const dayDate = (iso) => new Date(iso + 'T12:00:00Z');
 const fmt = (iso, o) => new Intl.DateTimeFormat(loc(), { timeZone: 'UTC', ...o }).format(dayDate(iso));
@@ -106,7 +110,7 @@ function renderWa() {
   document.querySelectorAll('[data-wa]').forEach((a) => { a.hidden = !cfg.whatsapp; if (cfg.whatsapp) a.href = waLink(T[lang].waHello); });
 }
 function renderGallery() {
-  const g = cfg.gallery || [];
+  const g = GALLERY.map((p) => ({ before_url: 'assets/gallery/' + p.before, after_url: 'assets/gallery/' + p.after }));
   if (!g.length) return;
   const L = lang === 'ar' ? AR : EN;
   $('pairs').innerHTML = g.map((p) => `<figure class="pair"><div class="ba"><span class="im"><img src="${esc(p.before_url)}" alt="${esc(L.before)}" loading="lazy"><i>${esc(L.before)}</i></span><span class="im"><img src="${esc(p.after_url)}" alt="${esc(L.after)}" loading="lazy"><i>${esc(L.after)}</i></span></div></figure>`).join('');
@@ -133,25 +137,6 @@ $('fUnit').addEventListener('input', () => unitPreview(false));
 // Service links in the cards pick the service in the form
 document.querySelectorAll('[data-svc]').forEach((a) => a.addEventListener('click', () => { const r = document.querySelector(`input[name=service][value=${a.dataset.svc}]`); if (r) r.checked = true; }));
 
-// ---------- photo: shrink on the phone before sending (≤ 1600 px JPEG) ----------
-async function shrink(file) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
-    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    return c.toDataURL('image/jpeg', 0.82);
-  } finally { URL.revokeObjectURL(url); }
-}
-$('fPhoto').addEventListener('change', async (e) => {
-  const f = e.target.files && e.target.files[0]; if (!f) return;
-  try { photo = await shrink(f); $('pimg').src = photo; $('pprev').hidden = false; $('pbtn').querySelector('span').textContent = T[lang].change; setErr(''); }
-  catch { photo = null; setErr(T[lang].photoBad); }
-  e.target.value = '';
-});
-$('prm').onclick = () => { photo = null; $('pprev').hidden = true; $('pbtn').querySelector('span').textContent = (lang === 'ar' ? AR : EN).fPhotoBtn; };
-
 // ---------- send ----------
 function setErr(m, field) {
   $('ferr').textContent = m || '';
@@ -171,11 +156,11 @@ $('bf').addEventListener('submit', async (e) => {
   const btn = $('send'); btn.disabled = true; btn.firstElementChild.textContent = t.sending;
   try {
     const r = await fetch(API + 'bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: f.name.value, phone: f.phone.value, unit_number: f.unit_number.value, service: svc, day, photo, lang, website: f.website.value }) });
+      body: JSON.stringify({ name: f.name.value, phone: f.phone.value, unit_number: f.unit_number.value, service: svc, day, lang, website: f.website.value }) });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) { const k = ERR[data.error]; throw new Error(k ? T[lang][k] : (lang === 'ar' ? ERR_AR[data.error] : null) || data.error || t.netErr); }
     if (data.whatsapp) cfg.whatsapp = data.whatsapp;
-    done = { code: data.code, name: f.name.value.trim(), unit: data.unit_number, service: svc, day: data.day, photo: !!data.has_photo };
+    done = { code: data.code, name: f.name.value.trim(), unit: data.unit_number, service: svc, day: data.day };
     renderDone(done);
     $('book').scrollIntoView({ block: 'start' });
     if (cfg.whatsapp) location.href = waLink(T[lang].wa(waFields(done)));
@@ -205,4 +190,3 @@ function renderDone(b) {
 // ---------- start ----------
 applyLang();
 fetch(API + 'config').then((r) => r.json()).then((c) => { cfg = { ...cfg, ...c }; renderWa(); renderDays(); }).catch(() => {});
-fetch(API + 'gallery').then((r) => r.json()).then((g) => { if (Array.isArray(g)) { cfg.gallery = g; renderGallery(); } }).catch(() => {});
