@@ -114,6 +114,8 @@ section{padding:56px 0}
 [dir=rtl] .aname{font:600 21px/1.6 var(--ar)}
 .atitle{color:var(--primary);font-weight:600;margin-top:4px}
 .agrad{color:var(--text-3);font-size:15px;margin-top:2px}
+.ahonor{display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:15px;font-weight:500;color:var(--text-1)}
+.ahonor svg{width:20px;height:20px;flex:none;margin-top:2px;fill:none;stroke:var(--primary);stroke-width:1.6;stroke-linejoin:round}
 .abio{color:var(--text-2);margin-top:14px;white-space:pre-line;max-width:560px}
 .apoints{margin-top:20px;display:grid;gap:10px}
 .apoints li{display:flex;align-items:center;gap:10px;font-weight:500}
