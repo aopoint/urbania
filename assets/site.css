@@ -66,10 +66,11 @@ h3{font:500 21px/var(--lh-head) var(--display)}
 .fine b{color:var(--text-1);font-weight:600}
 .fine{font-size:14px;color:var(--text-3)}
 .hero-img{margin:0;border-radius:var(--radius-20);overflow:hidden;aspect-ratio:4/3;background:var(--tile)}
-.hero-img img,.side-img img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-img img{display:block;width:100%;height:100%;object-fit:cover}
 .hero-img img{object-position:50% 70%}
-.side-img{margin:24px 0 0;border-radius:var(--radius-20);overflow:hidden;aspect-ratio:4/3;background:var(--tile)}
-.side-img img{object-position:50% 78%}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-20);padding:12px;color:var(--primary);box-shadow:0 1px 0 rgba(20,20,31,.03),0 12px 32px -18px rgba(20,20,31,.18)}
+.side-sheet{margin:24px 0 0}
+.drawing{display:block;width:100%;height:auto;direction:ltr}
 
 /* Sections */
 section{padding:56px 0}
@@ -202,7 +203,7 @@ section{padding:56px 0}
   .hero .in{flex-direction:row;align-items:center;gap:56px;padding-top:48px;padding-bottom:96px}
   .hero .txt{flex:1 1 0}
   .hero-img{flex:1 1 0;aspect-ratio:1/1}
-  .side-img{aspect-ratio:1/1;margin-top:32px}
+  .side-sheet{margin-top:32px}
   .links{display:flex;gap:24px;font-size:15px;color:var(--text-2);margin-inline-end:8px}
   [dir=rtl] .links{font-family:var(--ar)}
   .links a:hover{color:var(--text-1)}
