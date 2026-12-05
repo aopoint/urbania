@@ -1,21 +1,15 @@
-// Local dev server: static files + /api/* through the same handler Vercel runs. Not deployed. Same as Bianco's dev.js.
-// Without BOOKING_EMAIL, bookings are printed here instead of emailed.
+// Local dev server: serves the static site at http://localhost:3000. Not deployed.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
-import handler from './api/main.js';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.txt': 'text/plain', '.ico': 'image/x-icon' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.txt': 'text/plain', '.xml': 'application/xml', '.ico': 'image/x-icon' };
 const PORT = process.env.PORT || 3000;
 
-http.createServer(async (req, res) => {
+http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
-  if (u.pathname.startsWith('/api/')) {
-    req.query = { ...Object.fromEntries(u.searchParams), path: u.pathname.slice(5) };
-    return handler(req, res);
-  }
-  if (u.pathname === '/book') { res.statusCode = 302; res.setHeader('Location', '/#book'); return res.end(); }
+  if (u.pathname === '/book') { res.statusCode = 302; res.setHeader('Location', '/#book'); return res.end(); } // same as vercel.json
   let p = path.join(ROOT, decodeURIComponent(u.pathname));
   if (u.pathname.endsWith('/')) p = path.join(p, 'index.html');
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.statusCode = 404; return res.end('Not found'); }
