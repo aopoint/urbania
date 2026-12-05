@@ -155,8 +155,13 @@ section{padding:56px 0}
 .foot .bottom a{text-decoration:underline;text-underline-offset:3px}
 
 /* Mobile bottom bar: shows once the hero button has scrolled away, hides at the form */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(247,244,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
-.bar[hidden]{display:none}
+.fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;gap:12px}
+.fab[hidden]{display:none}
+.fb{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 6px 18px rgba(20,20,31,.22),0 1px 3px rgba(20,20,31,.12)}
+.fb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fb.wa{background:var(--primary);color:#fff}
+.fb.call{background:#fff;color:var(--primary);border:1.5px solid var(--primary)}
+.fb:active{transform:scale(.96)}
 
 @media (min-width:640px){
   .wrap{padding:0 32px}
@@ -166,7 +171,7 @@ section{padding:56px 0}
   .ctas .btn{width:auto}
   .cards4{grid-template-columns:repeat(2,1fr)}
   .pairs{grid-template-columns:1fr 1fr}
-  .bar{display:none!important}
+  .fab{display:none!important}
 }
 @media (min-width:960px){
   .wrap{padding:0 48px}

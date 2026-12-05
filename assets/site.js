@@ -38,7 +38,7 @@ const AR = {
   q6: 'كيف أتواصل معكم؟', a6: 'عبر واتساب أو بالهاتف، وكلاهما يصل إلى المهندس مباشرة.',
   bE: 'احجزوا زيارة', bH: 'احجزوا زيارة مجانية من المهندس.', bS: 'راسلوا المهندس أو اتصلوا به مباشرة. أخبروه بما تحتاجونه، وكود الوحدة، واليوم المناسب لكم.',
   d5H: 'دستركت فايف فقط', d5P: 'نعمل حاليًا في دستركت فايف بالقاهرة الجديدة فقط. إن كان بيتكم في مكان آخر، لا نستطيع تنفيذ العمل حاليًا.',
-  bWa: 'راسلوا المهندس على واتساب', bCall: 'اتصلوا', bNote: 'رسالة واتساب مكتوبة لكم. أضيفوا كود الوحدة واليوم، ثم أرسلوها.', barWa: 'واتساب', barCall: 'اتصال',
+  bWa: 'راسلوا المهندس على واتساب', bCall: 'اتصلوا', bNote: 'رسالة واتساب مكتوبة لكم. أضيفوا كود الوحدة واليوم، ثم أرسلوها.', fabWa: 'راسلوا المهندس على واتساب', fabCall: 'اتصلوا بالمهندس',
   fWa: 'واتساب', fCall: 'اتصال', fTag: 'استوديو منزلي بقيادة مهندس معماري · دستركت فايف، القاهرة الجديدة',
   copy: '© 2026 أوربانيا', fSister: 'علامة شقيقة لبيانكو',
 };
@@ -60,11 +60,11 @@ const GALLERY = [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const EN = {}; document.querySelectorAll('[data-t]').forEach((el) => { if (!(el.dataset.t in EN)) EN[el.dataset.t] = el.textContent; });
+document.querySelectorAll('[data-tl]').forEach((el) => { EN[el.dataset.tl] = el.getAttribute('aria-label'); });
 let lang = document.documentElement.lang === 'ar' ? 'ar' : 'en';
 
 const digits = PHONE.replace(/\D/g, '');
 const intl = /^0\d{10}$/.test(digits) ? '20' + digits.slice(1) : digits; // 010… → 2010…
-const pretty = digits.replace(/^(\d{3})(\d{4})(\d{4})$/, '$1 $2 $3');
 
 function renderLinks() {
   document.querySelectorAll('[data-wa]').forEach((a) => {
@@ -72,13 +72,13 @@ function renderLinks() {
     a.href = `https://wa.me/${intl}?text=${encodeURIComponent(MSG[lang](SVC[lang][a.dataset.svc]))}`;
   });
   document.querySelectorAll('[data-call]').forEach((a) => { if (intl) { a.href = 'tel:+' + intl; a.removeAttribute('target'); } });
-  document.querySelectorAll('[data-num]').forEach((el) => { el.textContent = pretty; });
 }
 
 function applyLang() {
   const d = document.documentElement; d.lang = lang; d.dir = lang === 'ar' ? 'rtl' : 'ltr';
   try { localStorage.setItem('urbania_lang', lang); } catch {}
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = (lang === 'ar' ? AR : EN)[el.dataset.t] ?? EN[el.dataset.t]; });
+  document.querySelectorAll('[data-tl]').forEach((el) => { el.setAttribute('aria-label', (lang === 'ar' ? AR : EN)[el.dataset.tl] ?? EN[el.dataset.tl]); });
   document.title = TITLE[lang];
   const b = $('lng'); b.classList.toggle('en', lang === 'ar'); b.firstElementChild.textContent = lang === 'ar' ? 'EN' : 'ع'; b.setAttribute('aria-label', lang === 'ar' ? 'English' : 'العربية');
   renderGallery(); renderLinks();
@@ -92,7 +92,7 @@ function renderGallery() {
   $('gnote').hidden = true;
 }
 
-// ---------- mobile bottom bar: shown once the hero buttons scroll away, hidden at the booking section ----------
+// ---------- phone: floating WhatsApp + Call buttons, shown once the hero buttons scroll away, hidden at the booking section ----------
 (() => {
   const bar = $('bar'); if (!('IntersectionObserver' in window)) return;
   let heroVis = true, bookVis = false;
