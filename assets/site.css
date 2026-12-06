@@ -67,7 +67,7 @@ h3{font:500 21px/var(--lh-head) var(--display)}
 .fine{font-size:14px;color:var(--text-3)}
 .hero-img{margin:0;border-radius:var(--radius-20);overflow:hidden;aspect-ratio:4/3;background:var(--tile)}
 .hero-img img{display:block;width:100%;height:100%;object-fit:cover}
-.hero-img img{object-position:50% 100%}
+.hero-img img{object-position:50% 62%}
 .sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-20);padding:12px;color:var(--primary);box-shadow:0 1px 0 rgba(20,20,31,.03),0 12px 32px -18px rgba(20,20,31,.18)}
 .drawing{display:block;width:100%;height:auto;direction:ltr}
 
