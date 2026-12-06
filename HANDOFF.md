@@ -1,7 +1,7 @@
 # Urbania v1: handoff
 
 ## What this is
-Urbania is an architect-led home studio for District 5, New Cairo. A senior architect designs and supervises every job and his crews build it. Services: renovation & finishing (the main one, shown as a large card first), carpentry, landscaping, pools & fountains. One offer: a free architect visit. Flow: free visit → drawing → signed spec + deposit → crew builds (before/after photos) → architect signs off → customer pays the rest.
+Urbania is an architect-led home studio for District 5, New Cairo. A senior architect designs and supervises every job and his crews build it. Services: renovation & finishing (the main one, shown as a large card first), carpentry, landscaping (gardens, pergolas, walkways, fountains), security & smart home systems. No swimming pools and no small jobs (the owner's call, 6 Dec 2026). One offer: a free architect visit. Flow: free visit → drawing → signed spec + deposit → crew builds (before/after photos) → architect signs off → customer pays the rest.
 
 ## What's built
 A static site: plain HTML/CSS/JS, no server code, no database. Same look and structure as Bianco (`../bianco-app`).
